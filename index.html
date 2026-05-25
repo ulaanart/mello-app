@@ -36,8 +36,6 @@ body {
   overflow-x:hidden;
   padding-bottom:90px;
 }
-
-/* BG noise */
 body::before {
   content:'';
   position:fixed;
@@ -49,8 +47,11 @@ body::before {
   pointer-events:none;
   z-index:0;
 }
-
 .wrap { position:relative; z-index:1; max-width:430px; margin:0 auto; padding:0 20px; }
+
+/* SCREENS */
+.screen { display:none; }
+.screen.active { display:block; }
 
 /* TOP BAR */
 .topbar {
@@ -75,14 +76,7 @@ body::before {
   font-size:14px; font-weight:600; color:#fff;
 }
 
-/* GREETING */
-.greeting-section { padding:24px 20px 0; }
-.greeting-time { font-size:12px; color:var(--text3); letter-spacing:1px; text-transform:uppercase; margin-bottom:6px; }
-.greeting-main { font-family:'Instrument Serif',serif; font-size:28px; line-height:1.3; margin-bottom:4px; }
-.greeting-main span { color:var(--lavender); font-style:italic; }
-.greeting-sub { font-size:13px; color:var(--text2); }
-
-/* GLASS CARD */
+/* GLASS */
 .glass {
   background:var(--card);
   border:1px solid var(--card-border);
@@ -91,9 +85,15 @@ body::before {
   -webkit-backdrop-filter:blur(20px);
 }
 
-/* WEATHER + MOOD ROW */
-.row2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; padding:20px 20px 0; }
+/* GREETING */
+.greeting-section { padding:24px 20px 0; }
+.greeting-time { font-size:12px; color:var(--text3); letter-spacing:1px; text-transform:uppercase; margin-bottom:6px; }
+.greeting-main { font-family:'Instrument Serif',serif; font-size:28px; line-height:1.3; margin-bottom:4px; }
+.greeting-main span { color:var(--lavender); font-style:italic; }
+.greeting-sub { font-size:13px; color:var(--text2); }
 
+/* WEATHER + MOOD */
+.row2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; padding:20px 20px 0; }
 .weather-card {
   padding:16px;
   background:linear-gradient(135deg, rgba(168,230,207,0.12), rgba(184,169,240,0.08));
@@ -103,35 +103,15 @@ body::before {
 .weather-temp { font-size:32px; font-weight:700; color:var(--mint); line-height:1; }
 .weather-city { font-size:11px; color:var(--text2); margin-top:4px; }
 .weather-desc { font-size:12px; color:var(--text2); margin-top:8px; }
-.weather-tip {
-  margin-top:10px; font-size:11px; color:var(--mint);
-  background:rgba(168,230,207,0.1); border-radius:8px; padding:6px 8px;
-}
-
-.mood-card {
-  padding:16px;
-  background:linear-gradient(135deg, rgba(240,184,212,0.12), rgba(255,180,162,0.08));
-  border:1px solid rgba(240,184,212,0.15);
-  border-radius:20px;
-  cursor:pointer;
-}
+.weather-tip { margin-top:10px; font-size:11px; color:var(--mint); background:rgba(168,230,207,0.1); border-radius:8px; padding:6px 8px; }
+.mood-card { padding:16px; background:linear-gradient(135deg, rgba(240,184,212,0.12), rgba(255,180,162,0.08)); border:1px solid rgba(240,184,212,0.15); border-radius:20px; cursor:pointer; }
 .mood-label { font-size:11px; color:var(--text2); margin-bottom:8px; }
 .mood-emojis { display:flex; gap:6px; flex-wrap:wrap; }
-.mood-emoji {
-  width:34px; height:34px; border-radius:50%;
-  background:rgba(255,255,255,0.05);
-  border:1px solid rgba(255,255,255,0.08);
-  display:flex; align-items:center; justify-content:center;
-  font-size:16px; cursor:pointer;
-  transition:transform 0.2s, background 0.2s;
-}
-.mood-emoji:hover, .mood-emoji.active {
-  transform:scale(1.2);
-  background:rgba(255,255,255,0.15);
-}
+.mood-emoji { width:34px; height:34px; border-radius:50%; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.08); display:flex; align-items:center; justify-content:center; font-size:16px; cursor:pointer; transition:transform 0.2s, background 0.2s; }
+.mood-emoji:hover, .mood-emoji.active { transform:scale(1.2); background:rgba(255,255,255,0.15); }
 .mood-question { font-size:12px; color:var(--pink); margin-top:10px; }
 
-/* DAILY QUOTE */
+/* QUOTE */
 .quote-section { padding:16px 20px 0; }
 .quote-card { padding:20px; }
 .quote-label { font-size:10px; color:var(--text3); letter-spacing:2px; text-transform:uppercase; margin-bottom:10px; }
@@ -139,337 +119,622 @@ body::before {
 .quote-text span { color:var(--lavender); }
 .quote-author { font-size:11px; color:var(--text2); margin-top:8px; }
 
-/* HABIT TRACKER */
-.section-header {
-  display:flex; align-items:center; justify-content:space-between;
-  padding:20px 20px 12px;
-}
+/* SECTION HEADER */
+.section-header { display:flex; align-items:center; justify-content:space-between; padding:20px 20px 12px; }
 .section-title { font-size:15px; font-weight:600; }
 .section-link { font-size:12px; color:var(--lavender); }
 
+/* HABITS */
 .habits-grid { padding:0 20px; display:flex; flex-direction:column; gap:10px; }
-.habit-item {
-  display:flex; align-items:center; gap:14px;
-  padding:14px 16px;
-}
-.habit-icon {
-  width:40px; height:40px; border-radius:14px;
-  display:flex; align-items:center; justify-content:center;
-  font-size:18px; flex-shrink:0;
-}
+.habit-item { display:flex; align-items:center; gap:14px; padding:14px 16px; }
+.habit-icon { width:40px; height:40px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:18px; flex-shrink:0; }
 .habit-info { flex:1; min-width:0; }
 .habit-name { font-size:14px; font-weight:500; }
 .habit-streak { font-size:11px; color:var(--text2); margin-top:2px; }
 .habit-bar { height:4px; background:rgba(255,255,255,0.08); border-radius:4px; margin-top:8px; overflow:hidden; }
 .habit-bar-fill { height:100%; border-radius:4px; transition:width 1s ease; }
-.habit-check {
-  width:28px; height:28px; border-radius:50%;
-  border:1.5px solid rgba(255,255,255,0.15);
-  display:flex; align-items:center; justify-content:center;
-  cursor:pointer; transition:all 0.3s; flex-shrink:0;
-}
-.habit-check.done {
-  background:var(--mint); border-color:var(--mint);
-  color:#0D1A14;
-}
+.habit-check { width:28px; height:28px; border-radius:50%; border:1.5px solid rgba(255,255,255,0.15); display:flex; align-items:center; justify-content:center; cursor:pointer; transition:all 0.3s; flex-shrink:0; }
+.habit-check.done { background:var(--mint); border-color:var(--mint); color:#0D1A14; }
 
-/* WATER TRACKER */
+/* WATER */
 .water-section { padding:0 20px; margin-top:12px; }
 .water-card { padding:16px 20px; }
 .water-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
 .water-title { font-size:14px; font-weight:500; }
 .water-count { font-size:13px; color:var(--lavender); font-weight:600; }
 .water-cups { display:flex; gap:8px; }
-.water-cup {
-  width:32px; height:38px; border-radius:8px;
-  border:1.5px solid rgba(184,169,240,0.2);
-  cursor:pointer; transition:all 0.3s;
-  display:flex; align-items:flex-end; overflow:hidden;
-  background:rgba(255,255,255,0.03);
-}
+.water-cup { width:32px; height:38px; border-radius:8px; border:1.5px solid rgba(184,169,240,0.2); cursor:pointer; transition:all 0.3s; display:flex; align-items:flex-end; overflow:hidden; background:rgba(255,255,255,0.03); }
 .water-cup.filled { border-color:var(--lavender); }
 .water-fill { width:100%; transition:height 0.4s ease; background:linear-gradient(to top, var(--lavender), rgba(184,169,240,0.4)); }
 
-/* LEARNING CARDS */
+/* VOCAB */
 .learn-section { padding:0 20px; margin-top:12px; }
 .learn-scroll { display:flex; gap:12px; overflow-x:auto; padding-bottom:4px; }
 .learn-scroll::-webkit-scrollbar { display:none; }
-.word-card {
-  min-width:160px; padding:16px;
-  border-radius:18px; flex-shrink:0;
-  cursor:pointer;
-}
+.word-card { min-width:160px; padding:16px; border-radius:18px; flex-shrink:0; cursor:pointer; }
 .word-card.lavender { background:linear-gradient(135deg, rgba(184,169,240,0.2), rgba(184,169,240,0.05)); border:1px solid rgba(184,169,240,0.2); }
 .word-card.pink { background:linear-gradient(135deg, rgba(240,184,212,0.2), rgba(240,184,212,0.05)); border:1px solid rgba(240,184,212,0.2); }
 .word-card.mint { background:linear-gradient(135deg, rgba(168,230,207,0.2), rgba(168,230,207,0.05)); border:1px solid rgba(168,230,207,0.2); }
 .word-card.yellow { background:linear-gradient(135deg, rgba(255,228,160,0.2), rgba(255,228,160,0.05)); border:1px solid rgba(255,228,160,0.2); }
+.word-card.coral { background:linear-gradient(135deg, rgba(255,180,162,0.2), rgba(255,180,162,0.05)); border:1px solid rgba(255,180,162,0.2); }
 .word-eng { font-size:18px; font-weight:700; margin-bottom:4px; }
 .word-mn { font-size:13px; color:var(--text2); }
 .word-ex { font-size:11px; color:var(--text3); margin-top:8px; font-style:italic; }
 
-/* AI SUGGESTION */
+/* AI */
 .ai-section { padding:0 20px; margin-top:12px; }
 .ai-card { padding:18px 20px; }
 .ai-header { display:flex; align-items:center; gap:10px; margin-bottom:12px; }
-.ai-dot {
-  width:8px; height:8px; border-radius:50%;
-  background:var(--lavender);
-  box-shadow:0 0 8px var(--lavender);
-  animation:pulse 2s infinite;
-}
+.ai-dot { width:8px; height:8px; border-radius:50%; background:var(--lavender); box-shadow:0 0 8px var(--lavender); animation:pulse 2s infinite; }
 @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.6;transform:scale(0.8)} }
 .ai-title { font-size:13px; color:var(--lavender); font-weight:500; }
 .ai-msg { font-size:14px; line-height:1.6; color:var(--text); }
 .ai-actions { display:flex; gap:8px; margin-top:14px; flex-wrap:wrap; }
-.ai-btn {
-  padding:7px 14px; border-radius:20px; font-size:12px; font-weight:500;
-  border:1px solid rgba(255,255,255,0.1);
-  background:rgba(255,255,255,0.05);
-  color:var(--text2); cursor:pointer;
-  transition:all 0.2s;
-}
+.ai-btn { padding:7px 14px; border-radius:20px; font-size:12px; font-weight:500; border:1px solid rgba(255,255,255,0.1); background:rgba(255,255,255,0.05); color:var(--text2); cursor:pointer; transition:all 0.2s; }
 .ai-btn:hover { background:rgba(255,255,255,0.1); color:var(--text); }
 .ai-btn.primary { background:rgba(184,169,240,0.15); border-color:rgba(184,169,240,0.3); color:var(--lavender); }
 
-/* XP BAR */
+/* XP */
 .xp-section { padding:0 20px; margin-top:12px; }
 .xp-card { padding:16px 20px; }
 .xp-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
 .xp-level { font-size:12px; color:var(--yellow); font-weight:600; }
 .xp-points { font-size:12px; color:var(--text2); }
 .xp-bar { height:6px; background:rgba(255,255,255,0.06); border-radius:6px; overflow:hidden; }
-.xp-fill {
-  height:100%; width:65%; border-radius:6px;
-  background:linear-gradient(90deg, var(--lavender), var(--pink));
-  transition:width 1.5s ease;
-}
+.xp-fill { height:100%; border-radius:6px; background:linear-gradient(90deg, var(--lavender), var(--pink)); transition:width 1.5s ease; }
 .xp-missions { display:flex; gap:8px; margin-top:12px; flex-wrap:wrap; }
-.mission-chip {
-  padding:5px 12px; border-radius:20px; font-size:11px;
-  border:1px solid rgba(255,255,255,0.08);
-  color:var(--text2);
-}
+.mission-chip { padding:5px 12px; border-radius:20px; font-size:11px; border:1px solid rgba(255,255,255,0.08); color:var(--text2); cursor:pointer; transition:all 0.2s; }
 .mission-chip.done { border-color:rgba(168,230,207,0.3); color:var(--mint); background:rgba(168,230,207,0.08); }
+
+/* ===== AI CHAT SCREEN ===== */
+#screen-ai { display:none; flex-direction:column; }
+#screen-ai.active { display:flex; height:calc(100vh - 90px); }
+.chat-topbar { padding:16px 20px; display:flex; align-items:center; gap:12px; position:sticky; top:0; background:var(--bg); z-index:10; border-bottom:1px solid rgba(255,255,255,0.05); }
+.chat-avatar { width:38px; height:38px; border-radius:50%; background:linear-gradient(135deg,var(--lavender),var(--pink)); display:flex; align-items:center; justify-content:center; font-family:'Instrument Serif',serif; font-style:italic; font-size:16px; }
+.chat-name { font-size:15px; font-weight:600; }
+.chat-status { font-size:11px; color:var(--mint); }
+.chat-messages { flex:1; overflow-y:auto; padding:16px 20px; display:flex; flex-direction:column; gap:14px; }
+.chat-messages::-webkit-scrollbar { display:none; }
+.msg { display:flex; flex-direction:column; max-width:80%; animation:fadeUp 0.3s ease; }
+.msg.bot { align-self:flex-start; }
+.msg.user { align-self:flex-end; }
+.bubble { padding:12px 16px; border-radius:18px; font-size:14px; line-height:1.65; white-space:pre-line; }
+.msg.bot .bubble { background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.08); border-bottom-left-radius:4px; }
+.msg.user .bubble { background:linear-gradient(135deg, rgba(184,169,240,0.3), rgba(240,184,212,0.2)); border:1px solid rgba(184,169,240,0.2); border-bottom-right-radius:4px; }
+.bot-label { font-size:10px; color:var(--text3); margin-bottom:5px; padding-left:4px; }
+.quick-chips { padding:0 20px 12px; display:flex; gap:8px; overflow-x:auto; }
+.quick-chips::-webkit-scrollbar { display:none; }
+.chip { flex-shrink:0; padding:8px 14px; border-radius:20px; font-size:12px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); color:var(--text2); cursor:pointer; font-family:'Sora',sans-serif; transition:all 0.2s; white-space:nowrap; }
+.chip:hover { border-color:rgba(184,169,240,0.4); color:var(--lavender); }
+.chat-input-row { padding:12px 20px; display:flex; gap:10px; border-top:1px solid rgba(255,255,255,0.05); background:var(--bg); }
+.chat-input { flex:1; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:24px; padding:11px 18px; font-size:14px; color:var(--text); font-family:'Sora',sans-serif; outline:none; transition:border-color 0.2s; }
+.chat-input:focus { border-color:rgba(184,169,240,0.4); }
+.chat-input::placeholder { color:var(--text3); }
+.send-btn { width:42px; height:42px; border-radius:50%; background:linear-gradient(135deg, var(--lavender), var(--pink)); border:none; cursor:pointer; font-size:16px; display:flex; align-items:center; justify-content:center; flex-shrink:0; transition:transform 0.2s; }
+.send-btn:active { transform:scale(0.92); }
+.typing { display:flex; gap:5px; padding:12px 16px; align-items:center; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.08); border-radius:18px; border-bottom-left-radius:4px; width:fit-content; }
+.typing span { width:7px; height:7px; background:var(--text3); border-radius:50%; animation:dot 0.9s infinite; }
+.typing span:nth-child(2) { animation-delay:0.2s; }
+.typing span:nth-child(3) { animation-delay:0.4s; }
+@keyframes dot { 0%,80%,100%{transform:scale(1);background:var(--text3)} 40%{transform:scale(1.4);background:var(--lavender)} }
+
+/* ===== SOCIAL SCREEN ===== */
+.social-topbar { padding:20px 20px 0; display:flex; align-items:center; justify-content:space-between; }
+.stories-row { display:flex; gap:14px; overflow-x:auto; padding:16px 20px 8px; }
+.stories-row::-webkit-scrollbar { display:none; }
+.story-item { display:flex; flex-direction:column; align-items:center; gap:6px; flex-shrink:0; cursor:pointer; }
+.story-ring { width:60px; height:60px; border-radius:50%; padding:2.5px; background:linear-gradient(135deg, var(--lavender), var(--pink), var(--mint)); }
+.story-ring.add { background:none; border:2px dashed rgba(255,255,255,0.15); padding:0; }
+.story-av { width:100%; height:100%; border-radius:50%; background:var(--bg3); border:2px solid var(--bg); display:flex; align-items:center; justify-content:center; font-weight:600; font-size:16px; }
+.story-name { font-size:10px; color:var(--text2); }
+.anon-card { margin:0 20px 14px; padding:18px 20px; text-align:center; background:linear-gradient(135deg, rgba(240,184,212,0.08), rgba(184,169,240,0.08)); border:1px solid rgba(184,169,240,0.15); border-radius:20px; }
+.anon-tag { font-size:10px; color:var(--lavender); letter-spacing:1px; text-transform:uppercase; margin-bottom:8px; }
+.anon-text { font-family:'Instrument Serif',serif; font-size:16px; font-style:italic; line-height:1.6; }
+.anon-btn { margin-top:12px; display:inline-block; padding:8px 20px; border-radius:20px; font-size:12px; font-weight:600; background:rgba(184,169,240,0.15); border:1px solid rgba(184,169,240,0.3); color:var(--lavender); cursor:pointer; transition:all 0.2s; }
+.anon-btn:hover { background:rgba(184,169,240,0.25); }
+.post-card { margin:0 20px 14px; border-radius:20px; overflow:hidden; }
+.post-head { padding:14px 16px 10px; display:flex; align-items:center; gap:10px; }
+.post-av { width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:600; font-size:15px; }
+.post-meta { flex:1; }
+.post-uname { font-size:14px; font-weight:600; }
+.post-time { font-size:11px; color:var(--text3); margin-top:1px; }
+.mood-pill { padding:3px 10px; border-radius:20px; font-size:11px; font-weight:600; }
+.post-body { padding:0 16px 14px; font-size:14px; line-height:1.7; color:var(--text); }
+.post-mood-xl { font-size:44px; text-align:center; padding:10px; }
+.post-actions { padding:10px 16px 14px; display:flex; gap:16px; border-top:1px solid rgba(255,255,255,0.05); }
+.act-btn { background:none; border:none; color:var(--text3); font-size:13px; cursor:pointer; display:flex; align-items:center; gap:5px; font-family:'Sora',sans-serif; transition:color 0.2s; }
+.act-btn:hover, .act-btn.liked { color:var(--pink); }
+
+/* ===== LEARN SCREEN ===== */
+.learn-topbar { padding:20px 20px 8px; }
+.vocab-big-card { margin:0 20px 14px; padding:22px; border-radius:20px; }
+.vocab-word { font-size:30px; font-weight:700; color:var(--lavender); }
+.vocab-mn { font-size:15px; color:var(--text2); margin-top:6px; }
+.vocab-ex { font-size:13px; color:var(--text); margin-top:12px; padding:12px 14px; background:rgba(255,255,255,0.04); border-radius:12px; border-left:3px solid var(--lavender); font-style:italic; line-height:1.6; }
+.vocab-nav-row { display:flex; justify-content:space-between; align-items:center; margin-top:16px; }
+.vocab-dots { display:flex; gap:6px; }
+.vdot { width:7px; height:7px; border-radius:50%; background:rgba(255,255,255,0.1); transition:background 0.3s; }
+.vdot.on { background:var(--lavender); }
+.vnav-btn { padding:8px 18px; border-radius:12px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); color:var(--text2); font-size:13px; cursor:pointer; font-family:'Sora',sans-serif; transition:all 0.2s; }
+.vnav-btn:hover { border-color:rgba(184,169,240,0.4); color:var(--lavender); }
+.know-card { margin:0 20px 14px; padding:18px 20px; border-radius:20px; }
+.know-tag { display:inline-block; padding:3px 10px; border-radius:20px; font-size:10px; font-weight:600; letter-spacing:0.5px; margin-bottom:10px; }
+.know-title { font-size:16px; font-weight:600; margin-bottom:8px; }
+.know-body { font-size:13px; color:var(--text2); line-height:1.75; }
+.playlist-row { margin:0 20px 14px; }
+.playlist-card { padding:18px 20px; }
+.track { display:flex; align-items:center; gap:12px; padding:10px; border-radius:12px; cursor:pointer; transition:background 0.2s; margin-bottom:4px; }
+.track:hover { background:rgba(255,255,255,0.04); }
+.track-thumb { width:40px; height:40px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:18px; flex-shrink:0; }
+.track-info { flex:1; }
+.track-name { font-size:13px; font-weight:600; }
+.track-sub { font-size:11px; color:var(--text3); margin-top:2px; }
+.track-play { font-size:18px; color:var(--lavender); opacity:0.7; }
+
+/* ===== PROFILE SCREEN ===== */
+.profile-hero { padding:28px 20px 16px; text-align:center; }
+.profile-av-big { width:80px; height:80px; border-radius:50%; background:linear-gradient(135deg, var(--lavender), var(--pink)); margin:0 auto 14px; display:flex; align-items:center; justify-content:center; font-family:'Instrument Serif',serif; font-style:italic; font-size:32px; }
+.profile-name { font-size:20px; font-weight:700; }
+.profile-bio { font-size:13px; color:var(--text2); margin-top:5px; }
+.level-card { margin:0 20px 14px; padding:18px 20px; border-radius:20px; }
+.level-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+.level-name { font-size:14px; font-weight:600; }
+.level-badge { padding:3px 12px; border-radius:20px; font-size:11px; font-weight:700; background:rgba(255,228,160,0.15); border:1px solid rgba(255,228,160,0.3); color:var(--yellow); }
+.lv-bar { height:7px; background:rgba(255,255,255,0.06); border-radius:7px; overflow:hidden; }
+.lv-fill { height:100%; border-radius:7px; background:linear-gradient(90deg, var(--lavender), var(--pink)); }
+.lv-sub { font-size:11px; color:var(--text3); margin-top:7px; }
+.stats-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:0 20px 14px; }
+.stat-box { background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.07); border-radius:16px; padding:16px; text-align:center; }
+.stat-num { font-size:24px; font-weight:700; }
+.stat-lbl { font-size:11px; color:var(--text3); margin-top:3px; }
+.mood-hist { margin:0 20px 14px; padding:18px 20px; border-radius:20px; }
+.mood-bars { display:flex; gap:6px; align-items:flex-end; height:64px; margin-top:14px; }
+.mbar-wrap { flex:1; display:flex; flex-direction:column; align-items:center; gap:5px; }
+.mbar { width:100%; border-radius:4px; }
+.mbar-day { font-size:9px; color:var(--text3); }
+.badges-section { padding:0 20px 14px; }
+.badges-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:12px; }
+.badge-box { background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.07); border-radius:16px; padding:16px 8px; text-align:center; }
+.badge-em { font-size:26px; }
+.badge-nm { font-size:11px; color:var(--text2); margin-top:6px; line-height:1.3; }
+.badge-box.locked { opacity:0.3; }
+.daily-missions { margin:0 20px 14px; }
+.dm-row { background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.07); border-radius:14px; padding:12px 14px; margin-top:8px; display:flex; align-items:center; gap:12px; cursor:pointer; transition:background 0.2s; }
+.dm-row:hover { background:rgba(255,255,255,0.07); }
+.dm-icon { font-size:20px; }
+.dm-info { flex:1; }
+.dm-name { font-size:13px; font-weight:500; }
+.dm-xp { font-size:11px; color:var(--yellow); margin-top:2px; }
+.dm-check { width:22px; height:22px; border-radius:50%; border:1.5px solid rgba(255,255,255,0.15); flex-shrink:0; display:flex; align-items:center; justify-content:center; transition:all 0.3s; }
+.dm-check.done { background:var(--mint); border-color:var(--mint); color:#0D1A14; font-size:12px; }
 
 /* BOTTOM NAV */
 .bottom-nav {
   position:fixed; bottom:0; left:0; right:0;
-  background:rgba(13,13,26,0.9);
+  background:rgba(13,13,26,0.92);
   backdrop-filter:blur(20px);
   -webkit-backdrop-filter:blur(20px);
   border-top:1px solid rgba(255,255,255,0.06);
   display:flex; justify-content:space-around; align-items:center;
   padding:12px 0 20px; z-index:100;
 }
-.nav-item {
-  display:flex; flex-direction:column; align-items:center; gap:4px;
-  cursor:pointer; opacity:0.4; transition:opacity 0.2s;
-  padding:0 16px;
-}
+.nav-item { display:flex; flex-direction:column; align-items:center; gap:4px; cursor:pointer; opacity:0.4; transition:opacity 0.2s; padding:0 12px; }
 .nav-item.active { opacity:1; }
 .nav-icon { font-size:20px; }
-.nav-label { font-size:10px; font-weight:500; }
+.nav-label { font-size:10px; font-weight:500; color:var(--text); }
 .nav-item.active .nav-label { color:var(--lavender); }
 
-/* NOTIFICATION TOAST */
+/* TOAST */
 .toast {
   position:fixed; top:80px; left:50%; transform:translateX(-50%) translateY(-20px);
-  background:rgba(30,30,50,0.95);
-  border:1px solid rgba(184,169,240,0.2);
+  background:rgba(26,20,50,0.97);
+  border:1px solid rgba(184,169,240,0.25);
   border-radius:16px; padding:12px 18px;
   font-size:13px; max-width:320px; width:90%;
   opacity:0; transition:all 0.4s;
-  z-index:200; text-align:center;
+  z-index:300; text-align:center;
   backdrop-filter:blur(20px);
+  pointer-events:none;
 }
-.toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+.toast.show { opacity:1; transform:translateX(-50%) translateY(0); pointer-events:all; }
 
 /* ANIMATIONS */
-@keyframes fadeUp {
-  from { opacity:0; transform:translateY(20px); }
-  to { opacity:1; transform:translateY(0); }
-}
-.wrap > * { animation:fadeUp 0.6s ease backwards; }
-.greeting-section { animation-delay:0.1s; }
-.row2 { animation-delay:0.2s; }
-.quote-section { animation-delay:0.3s; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:translateY(0)} }
 </style>
 </head>
 <body>
 
-<div class="topbar">
-  <div class="logo">mello</div>
-  <div class="topbar-right">
-    <div class="streak-badge">🔥 7</div>
-    <div class="avatar">Э</div>
+<!-- ====== HOME SCREEN ====== -->
+<div id="screen-home" class="screen active">
+  <div class="topbar">
+    <div class="logo">mello</div>
+    <div class="topbar-right">
+      <div class="streak-badge">🔥 <span id="streakNum">7</span></div>
+      <div class="avatar">Э</div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="greeting-section">
+      <div class="greeting-time" id="timeLabel">Өглөө</div>
+      <div class="greeting-main">Сайн байна уу, <span id="greetName">Эрдэнэ</span> ✨</div>
+      <div class="greeting-sub" id="greetSub">Өнөөдөр гайхалтай өдөр байх болно</div>
+    </div>
+    <div class="row2">
+      <div class="weather-card">
+        <div class="weather-temp">-8°</div>
+        <div class="weather-city">🌏 Улаанбаатар</div>
+        <div class="weather-desc">Цасархаг, хүйтэн</div>
+        <div class="weather-tip">🧥 Дулаан хувцаслаарай!</div>
+      </div>
+      <div class="mood-card glass">
+        <div class="mood-label">Өнөөдөр ямар байна?</div>
+        <div class="mood-emojis">
+          <div class="mood-emoji" onclick="selectMood(this,'😊')">😊</div>
+          <div class="mood-emoji" onclick="selectMood(this,'😔')">😔</div>
+          <div class="mood-emoji" onclick="selectMood(this,'😤')">😤</div>
+          <div class="mood-emoji" onclick="selectMood(this,'😴')">😴</div>
+          <div class="mood-emoji" onclick="selectMood(this,'🥰')">🥰</div>
+        </div>
+        <div class="mood-question" id="moodMsg">Намайг хэлээрэй...</div>
+      </div>
+    </div>
+    <div class="quote-section">
+      <div class="quote-card glass">
+        <div class="quote-label">✦ Өнөөдрийн сэтгэл үг</div>
+        <div class="quote-text">"Хамгийн урт аялал нь <span>нэг алхамаас</span> эхэлдэг."</div>
+        <div class="quote-author">— Лао Цзы</div>
+      </div>
+    </div>
+    <div class="section-header">
+      <div class="section-title">Өнөөдрийн зорилтууд</div>
+      <div class="section-link">Бүгдийг харах</div>
+    </div>
+    <div class="habits-grid">
+      <div class="habit-item glass">
+        <div class="habit-icon" style="background:rgba(168,230,207,0.15)">💧</div>
+        <div class="habit-info">
+          <div class="habit-name">Ус уух</div>
+          <div class="habit-streak">🔥 5 өдөр дараалан</div>
+          <div class="habit-bar"><div class="habit-bar-fill" style="width:60%;background:var(--mint)"></div></div>
+        </div>
+        <div class="habit-check done" onclick="toggleHabit(this)">✓</div>
+      </div>
+      <div class="habit-item glass">
+        <div class="habit-icon" style="background:rgba(184,169,240,0.15)">📚</div>
+        <div class="habit-info">
+          <div class="habit-name">Ном унших</div>
+          <div class="habit-streak">🔥 3 өдөр дараалан</div>
+          <div class="habit-bar"><div class="habit-bar-fill" style="width:30%;background:var(--lavender)"></div></div>
+        </div>
+        <div class="habit-check" onclick="toggleHabit(this)"></div>
+      </div>
+      <div class="habit-item glass">
+        <div class="habit-icon" style="background:rgba(255,228,160,0.15)">🏃</div>
+        <div class="habit-info">
+          <div class="habit-name">Дасгал хийх</div>
+          <div class="habit-streak">🔥 12 өдөр дараалан</div>
+          <div class="habit-bar"><div class="habit-bar-fill" style="width:80%;background:var(--yellow)"></div></div>
+        </div>
+        <div class="habit-check done" onclick="toggleHabit(this)">✓</div>
+      </div>
+    </div>
+    <div class="water-section">
+      <div class="water-card glass">
+        <div class="water-header">
+          <div class="water-title">💧 Усны хэмжээ</div>
+          <div class="water-count" id="waterCount">4 / 8 аяга</div>
+        </div>
+        <div class="water-cups" id="waterCups"></div>
+      </div>
+    </div>
+    <div class="section-header">
+      <div class="section-title">📖 Өнөөдрийн үгнүүд</div>
+      <div class="section-link">5 үг</div>
+    </div>
+    <div class="learn-section">
+      <div class="learn-scroll">
+        <div class="word-card lavender"><div class="word-eng">Resilient</div><div class="word-mn">Тэсвэртэй, бат бэх</div><div class="word-ex">"She is resilient."</div></div>
+        <div class="word-card pink"><div class="word-eng">Aesthetic</div><div class="word-mn">Гоо зүйн, үзэмжтэй</div><div class="word-ex">"Very aesthetic room."</div></div>
+        <div class="word-card mint"><div class="word-eng">Serene</div><div class="word-mn">Тайван, амгалан</div><div class="word-ex">"A serene morning."</div></div>
+        <div class="word-card yellow"><div class="word-eng">Flourish</div><div class="word-mn">Цэцэглэх, хөгжих</div><div class="word-ex">"Let your mind flourish."</div></div>
+        <div class="word-card coral"><div class="word-eng">Mindful</div><div class="word-mn">Анхааралтай</div><div class="word-ex">"Stay mindful today."</div></div>
+      </div>
+    </div>
+    <div class="ai-section">
+      <div class="ai-card glass">
+        <div class="ai-header">
+          <div class="ai-dot"></div>
+          <div class="ai-title">Mello AI — Таны bestie</div>
+        </div>
+        <div class="ai-msg" id="aiMsg">Өнөөдөр гадаа хүйтэн байна, дотооддоо байж кофе уугаад ном уншиж болно 📚☕ Эсвэл найзтайгаа видео хандалт хийх үү?</div>
+        <div class="ai-actions">
+          <div class="ai-btn primary" onclick="getAiSuggestion()">✨ Шинэ зөвлөгөө</div>
+          <div class="ai-btn" onclick="switchTab('ai')">🤖 Chat хийх</div>
+          <div class="ai-btn" onclick="showToast('👗 Outfit санал бэлдэж байна...')">👗 Outfit</div>
+        </div>
+      </div>
+    </div>
+    <div class="xp-section">
+      <div class="xp-card glass">
+        <div class="xp-header">
+          <div class="xp-level">⭐ Level 4 — Aura Seeker</div>
+          <div class="xp-points">650 / 1000 XP</div>
+        </div>
+        <div class="xp-bar"><div class="xp-fill" style="width:65%"></div></div>
+        <div class="xp-missions">
+          <div class="mission-chip done">✓ Mood log</div>
+          <div class="mission-chip done">✓ Ус уух</div>
+          <div class="mission-chip">📚 Ном унших</div>
+          <div class="mission-chip">🏃 Дасгал</div>
+          <div class="mission-chip" onclick="switchTab('ai')">🤖 AI chat</div>
+        </div>
+      </div>
+    </div>
+    <div style="height:20px"></div>
   </div>
 </div>
 
-<div class="wrap">
-
-<div class="greeting-section">
-  <div class="greeting-time" id="timeLabel">Өглөө</div>
-  <div class="greeting-main">Сайн байна уу, <span id="greetName">Эрдэнэ</span> ✨</div>
-  <div class="greeting-sub" id="greetSub">Өнөөдөр гайхалтай өдөр байх болно</div>
-</div>
-
-<div class="row2">
-  <div class="weather-card">
-    <div class="weather-temp">-8°</div>
-    <div class="weather-city">🌏 Улаанбаатар</div>
-    <div class="weather-desc">Цасархаг, хүйтэн</div>
-    <div class="weather-tip">🧥 Дулаан хувцаслаарай!</div>
-  </div>
-  <div class="mood-card glass">
-    <div class="mood-label">Өнөөдөр ямар байна?</div>
-    <div class="mood-emojis">
-      <div class="mood-emoji" onclick="selectMood(this,'😊')">😊</div>
-      <div class="mood-emoji" onclick="selectMood(this,'😔')">😔</div>
-      <div class="mood-emoji" onclick="selectMood(this,'😤')">😤</div>
-      <div class="mood-emoji" onclick="selectMood(this,'😴')">😴</div>
-      <div class="mood-emoji" onclick="selectMood(this,'🥰')">🥰</div>
+<!-- ====== AI CHAT SCREEN ====== -->
+<div id="screen-ai" class="screen">
+  <div class="chat-topbar">
+    <div class="chat-avatar">M</div>
+    <div>
+      <div class="chat-name">Mello AI</div>
+      <div class="chat-status">● Онлайн</div>
     </div>
-    <div class="mood-question" id="moodMsg">Намайг хэлээрэй...</div>
   </div>
-</div>
-
-<div class="quote-section">
-  <div class="quote-card glass">
-    <div class="quote-label">✦ Өнөөдрийн сэтгэл үг</div>
-    <div class="quote-text">"Хамгийн урт аялал нь <span>нэг алхамаас</span> эхэлдэг."</div>
-    <div class="quote-author">— Лао Цзы</div>
+  <div class="chat-messages" id="chatMsgs">
+    <div class="msg bot">
+      <div class="bot-label">Mello bestie</div>
+      <div class="bubble">Сайн уу! Би Mello — чиний digital bestie 🌸 Өнөөдөр юу хийх вэ? Надаас юу ч асуугаарай!</div>
+    </div>
+  </div>
+  <div class="quick-chips" id="quickChips">
+    <div class="chip" onclick="sendChip('Өнөөдөр юу хийх вэ?')">📋 Өдрийн план</div>
+    <div class="chip" onclick="sendChip('Outfit санал болго')">👗 Outfit</div>
+    <div class="chip" onclick="sendChip('Mood нь муу байна туслаач')">💙 Mood helper</div>
+    <div class="chip" onclick="sendChip('Weekend ideas санал болго')">🌈 Weekend</div>
+    <div class="chip" onclick="sendChip('Study motivation өг')">📚 Motivation</div>
+    <div class="chip" onclick="sendChip('Уйтгартай байна юу хийх вэ')">😐 Уйтгар</div>
+  </div>
+  <div class="chat-input-row">
+    <input class="chat-input" id="chatInput" placeholder="Мессеж бич..." onkeydown="if(event.key==='Enter')sendMsg()">
+    <button class="send-btn" onclick="sendMsg()">➤</button>
   </div>
 </div>
 
-<div class="section-header">
-  <div class="section-title">Өнөөдрийн зорилтууд</div>
-  <div class="section-link">Бүгдийг харах</div>
-</div>
-
-<div class="habits-grid">
-  <div class="habit-item glass">
-    <div class="habit-icon" style="background:rgba(168,230,207,0.15)">💧</div>
-    <div class="habit-info">
-      <div class="habit-name">Ус уух</div>
-      <div class="habit-streak">🔥 5 өдөр дараалан</div>
-      <div class="habit-bar"><div class="habit-bar-fill" style="width:60%;background:var(--mint)"></div></div>
-    </div>
-    <div class="habit-check done" onclick="toggleHabit(this)">✓</div>
+<!-- ====== SOCIAL SCREEN ====== -->
+<div id="screen-social" class="screen">
+  <div class="topbar">
+    <div class="logo">нийгэм</div>
+    <div style="font-size:22px;cursor:pointer;opacity:0.6;" onclick="showToast('📸 Камер нээж байна...')">📸</div>
   </div>
-  <div class="habit-item glass">
-    <div class="habit-icon" style="background:rgba(184,169,240,0.15)">📚</div>
-    <div class="habit-info">
-      <div class="habit-name">Ном унших</div>
-      <div class="habit-streak">🔥 3 өдөр дараалан</div>
-      <div class="habit-bar"><div class="habit-bar-fill" style="width:30%;background:var(--lavender)"></div></div>
+  <div class="wrap">
+    <div class="stories-row">
+      <div class="story-item" onclick="showToast('✨ Чиний story — камер ашиглана уу')">
+        <div class="story-ring add" style="width:60px;height:60px;border-radius:50%;border:2px dashed rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;font-size:22px;">+</div>
+        <div class="story-name">Нэмэх</div>
+      </div>
+      <div class="story-item" onclick="showToast('🌟 Энхээгийн story: Өнөөдөр хичээлдээ орлоо!')">
+        <div class="story-ring"><div class="story-av">Э</div></div>
+        <div class="story-name">Энхээ</div>
+      </div>
+      <div class="story-item" onclick="showToast('☕ Болормааны story: Кофе шоп дээр байна...')">
+        <div class="story-ring"><div class="story-av">Б</div></div>
+        <div class="story-name">Болормаа</div>
+      </div>
+      <div class="story-item" onclick="showToast('🎵 Дэлгэрийн story: Шинэ дуу олдлоо!')">
+        <div class="story-ring"><div class="story-av">Д</div></div>
+        <div class="story-name">Дэлгэр</div>
+      </div>
+      <div class="story-item" onclick="showToast('🌙 Сарнайн story: Орой гоё байна...')">
+        <div class="story-ring"><div class="story-av">С</div></div>
+        <div class="story-name">Сарнай</div>
+      </div>
     </div>
-    <div class="habit-check" onclick="toggleHabit(this)"></div>
-  </div>
-  <div class="habit-item glass">
-    <div class="habit-icon" style="background:rgba(255,228,160,0.15)">🏃</div>
-    <div class="habit-info">
-      <div class="habit-name">Дасгал хийх</div>
-      <div class="habit-streak">🔥 12 өдөр дараалан</div>
-      <div class="habit-bar"><div class="habit-bar-fill" style="width:80%;background:var(--yellow)"></div></div>
+    <div class="anon-card">
+      <div class="anon-tag">💌 Нэрээ нуусан сайхан үг</div>
+      <div class="anon-text">"Чи маш их хүчтэй хүн. Тэр инээмсэглэл чинь өдрийг гэрэлтүүлдэг 🌸"</div>
+      <div class="anon-btn" onclick="showToast('💌 Найздаа нэрээгүй мессеж илгээлээ!')">Найздаа илгээх</div>
     </div>
-    <div class="habit-check done" onclick="toggleHabit(this)">✓</div>
-  </div>
-</div>
-
-<div class="water-section">
-  <div class="water-card glass">
-    <div class="water-header">
-      <div class="water-title">💧 Усны хэмжээ</div>
-      <div class="water-count" id="waterCount">4 / 8 аяга</div>
+    <div class="post-card glass">
+      <div class="post-head">
+        <div class="post-av" style="background:rgba(240,184,212,0.15);color:var(--pink)">Э</div>
+        <div class="post-meta">
+          <div class="post-uname">Энхбаяр</div>
+          <div class="post-time">2 цагийн өмнө</div>
+        </div>
+        <div class="mood-pill" style="background:rgba(168,230,207,0.12);color:var(--mint)">😊 Хөгжилтэй</div>
+      </div>
+      <div class="post-body">Өнөөдөр маш их зүйл хийлээ! Шинэ ном захиаллаа, кофе уулаа, найзтайгаа ярилцлаа. Энэ өдрийг дуусгамааргүй байна ✨</div>
+      <div class="post-actions">
+        <button class="act-btn" onclick="likePost(this)">❤️ <span>24</span></button>
+        <button class="act-btn" onclick="showToast('💬 Коммент бичих боломж удахгүй...')">💬 8</button>
+        <button class="act-btn" onclick="showToast('✨ Reaction илгээлээ!')">✨ Reaction</button>
+      </div>
     </div>
-    <div class="water-cups" id="waterCups"></div>
-  </div>
-</div>
-
-<div class="section-header">
-  <div class="section-title">📖 Өнөөдрийн үгнүүд</div>
-  <div class="section-link">5 үг</div>
-</div>
-
-<div class="learn-section">
-  <div class="learn-scroll">
-    <div class="word-card lavender">
-      <div class="word-eng">Resilient</div>
-      <div class="word-mn">Тэсвэртэй, бат бэх</div>
-      <div class="word-ex">"She is resilient."</div>
+    <div class="post-card glass">
+      <div class="post-head">
+        <div class="post-av" style="background:rgba(184,169,240,0.15);color:var(--lavender)">Б</div>
+        <div class="post-meta">
+          <div class="post-uname">Болормаа</div>
+          <div class="post-time">4 цагийн өмнө</div>
+        </div>
+        <div class="mood-pill" style="background:rgba(255,228,160,0.12);color:var(--yellow)">😔 Гунигтай</div>
+      </div>
+      <div class="post-mood-xl">😔</div>
+      <div class="post-body">Өнөөдөр ямар нэгэн зүйл болсон юм шиг... Хэн нэгэн надад хайртай гэдгийг мэдрүүлэх хүн хэрэгтэй байна 💙</div>
+      <div class="post-actions">
+        <button class="act-btn liked" onclick="likePost(this)">❤️ <span>47</span></button>
+        <button class="act-btn" onclick="showToast('💙 Дэмжлэг илгээлээ!')">🫂 Дэмжих</button>
+      </div>
     </div>
-    <div class="word-card pink">
-      <div class="word-eng">Aesthetic</div>
-      <div class="word-mn">Гоо зүйн, үзэмжтэй</div>
-      <div class="word-ex">"Very aesthetic room."</div>
-    </div>
-    <div class="word-card mint">
-      <div class="word-eng">Serene</div>
-      <div class="word-mn">Тайван, амгалан</div>
-      <div class="word-ex">"A serene morning."</div>
-    </div>
-    <div class="word-card yellow">
-      <div class="word-eng">Flourish</div>
-      <div class="word-mn">Цэцэглэх, хөгжих</div>
-      <div class="word-ex">"Let your mind flourish."</div>
-    </div>
+    <div style="height:10px"></div>
   </div>
 </div>
 
-<div class="ai-section">
-  <div class="ai-card glass">
-    <div class="ai-header">
-      <div class="ai-dot"></div>
-      <div class="ai-title">Mello AI — Таны bestie</div>
+<!-- ====== LEARN SCREEN ====== -->
+<div id="screen-learn" class="screen">
+  <div class="topbar">
+    <div class="logo">сурах</div>
+  </div>
+  <div class="wrap">
+    <div style="padding:16px 0 8px;">
+      <div style="font-size:13px;color:var(--text2)">5 англи үг + мэдлэг + хөгжим</div>
     </div>
-    <div class="ai-msg" id="aiMsg">Өнөөдөр гадаа хүйтэн байна, дотооддоо байж кофе уугаад ном уншиж болно 📚☕ Эсвэл найзтайгаа видео хандалт хийх үү?</div>
-    <div class="ai-actions">
-      <div class="ai-btn primary" onclick="getAiSuggestion()">✨ Шинэ зөвлөгөө</div>
-      <div class="ai-btn" onclick="showToast('🎵 Таны mood-д тохирох playlist бэлдэж байна...')">🎵 Music</div>
-      <div class="ai-btn" onclick="showToast('👗 Outfit санал бэлдэж байна...')">👗 Outfit</div>
+    <div class="vocab-big-card glass">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <div style="font-size:10px;color:var(--lavender);text-transform:uppercase;letter-spacing:1px;">📖 Үг</div>
+        <div style="font-size:12px;color:var(--text3)" id="vocabCounter">1 / 5</div>
+      </div>
+      <div class="vocab-word" id="vocabEn">Resilient</div>
+      <div class="vocab-mn" id="vocabMn">Тэсвэртэй, бат бэх</div>
+      <div class="vocab-ex" id="vocabEx">"She is incredibly resilient in difficult times."</div>
+      <div class="vocab-nav-row">
+        <button class="vnav-btn" onclick="prevVocab()">← Өмнөх</button>
+        <div class="vocab-dots" id="vocabDots">
+          <div class="vdot on"></div><div class="vdot"></div><div class="vdot"></div><div class="vdot"></div><div class="vdot"></div>
+        </div>
+        <button class="vnav-btn" onclick="nextVocab()">Дараах →</button>
+      </div>
     </div>
+    <div class="know-card glass">
+      <span class="know-tag" style="background:rgba(96,165,250,0.12);color:#93c5fd;">🧠 Мэдлэг</span>
+      <div class="know-title">Яагаад унтах нь чухал вэ?</div>
+      <div class="know-body">Унтах үед тархи мэдээллийг боловсруулж, дурсамжийг бэхжүүлдэг. 7–9 цаг унтсанаар суралцах чадвар 40% нэмэгддэг гэж судалгаа харуулдаг. Утасгүй унтахыг хичээгээрэй! 📱</div>
+    </div>
+    <div class="know-card glass">
+      <span class="know-tag" style="background:rgba(255,228,160,0.12);color:var(--yellow);">✨ Motivational</span>
+      <div class="know-title">Өнөөдрийн сэтгэл үг</div>
+      <div class="know-body" style="font-size:15px;font-style:italic;color:var(--text)">"Хамгийн том амжилт бол унасны дараа дахин босох явдал юм."<br><span style="font-size:12px;color:var(--text3)">— Nelson Mandela</span></div>
+    </div>
+    <div class="playlist-row">
+      <div class="playlist-card glass">
+        <div style="font-size:10px;color:var(--pink);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;">🎵 Плейлист</div>
+        <div class="track" onclick="showToast('🎧 Lofi Study Beats тоглуулж байна...')">
+          <div class="track-thumb" style="background:linear-gradient(135deg,rgba(184,169,240,0.2),rgba(184,169,240,0.05))">🎧</div>
+          <div class="track-info"><div class="track-name">Lofi Study Beats</div><div class="track-sub">Concentrate · 2.3M plays</div></div>
+          <div class="track-play">▶</div>
+        </div>
+        <div class="track" onclick="showToast('🌙 Chill Night Vibes тоглуулж байна...')">
+          <div class="track-thumb" style="background:linear-gradient(135deg,rgba(240,184,212,0.2),rgba(240,184,212,0.05))">🌙</div>
+          <div class="track-info"><div class="track-name">Chill Night Vibes</div><div class="track-sub">Relax · 1.8M plays</div></div>
+          <div class="track-play">▶</div>
+        </div>
+        <div class="track" onclick="showToast('☀️ Morning Energy тоглуулж байна...')">
+          <div class="track-thumb" style="background:linear-gradient(135deg,rgba(255,228,160,0.2),rgba(255,228,160,0.05))">☀️</div>
+          <div class="track-info"><div class="track-name">Morning Energy</div><div class="track-sub">Focus · 900K plays</div></div>
+          <div class="track-play">▶</div>
+        </div>
+      </div>
+    </div>
+    <div style="height:10px"></div>
   </div>
 </div>
 
-<div class="xp-section">
-  <div class="xp-card glass">
-    <div class="xp-header">
-      <div class="xp-level">⭐ Level 4 — Aura Seeker</div>
-      <div class="xp-points">650 / 1000 XP</div>
+<!-- ====== PROFILE SCREEN ====== -->
+<div id="screen-profile" class="screen">
+  <div class="topbar">
+    <div class="logo">профайл</div>
+  </div>
+  <div class="wrap">
+    <div class="profile-hero">
+      <div class="profile-av-big">Э</div>
+      <div class="profile-name">Эрдэнэ ✨</div>
+      <div class="profile-bio">Daily grind · Aesthetic life · Mello user 🌸</div>
     </div>
-    <div class="xp-bar"><div class="xp-fill"></div></div>
-    <div class="xp-missions">
-      <div class="mission-chip done">✓ Mood log</div>
-      <div class="mission-chip done">✓ Ус уух</div>
-      <div class="mission-chip">📚 Ном унших</div>
-      <div class="mission-chip">🏃 Дасгал</div>
-      <div class="mission-chip">🤖 AI chat</div>
+    <div class="level-card glass">
+      <div class="level-head">
+        <div>
+          <div class="level-name">Aura Seeker</div>
+          <div style="font-size:12px;color:var(--text3);margin-top:3px">Level 4 → Level 5</div>
+        </div>
+        <div class="level-badge">✨ Lv.4</div>
+      </div>
+      <div class="lv-bar"><div class="lv-fill" style="width:65%"></div></div>
+      <div class="lv-sub">650 / 1000 XP — дараагийн level хүртэл 350 XP</div>
     </div>
+    <div class="stats-grid">
+      <div class="stat-box"><div class="stat-num" style="color:var(--yellow)">🔥 7</div><div class="stat-lbl">Streak өдөр</div></div>
+      <div class="stat-box"><div class="stat-num" style="color:var(--lavender)">⭐ 650</div><div class="stat-lbl">Нийт XP</div></div>
+      <div class="stat-box"><div class="stat-num" style="color:var(--mint)">✅ 38</div><div class="stat-lbl">Habit done</div></div>
+      <div class="stat-box"><div class="stat-num" style="color:var(--pink)">📖 25</div><div class="stat-lbl">Үг сурсан</div></div>
+    </div>
+    <div class="mood-hist glass">
+      <div style="font-size:13px;font-weight:600;margin-bottom:4px">7 хоногийн mood</div>
+      <div style="font-size:11px;color:var(--text3)">Өнгө = energy level</div>
+      <div class="mood-bars">
+        <div class="mbar-wrap"><div class="mbar" style="height:52px;background:rgba(168,230,207,0.5);border-radius:4px"></div><div class="mbar-day">Да</div></div>
+        <div class="mbar-wrap"><div class="mbar" style="height:36px;background:rgba(184,169,240,0.5);border-radius:4px"></div><div class="mbar-day">Мя</div></div>
+        <div class="mbar-wrap"><div class="mbar" style="height:20px;background:rgba(255,180,162,0.5);border-radius:4px"></div><div class="mbar-day">Лх</div></div>
+        <div class="mbar-wrap"><div class="mbar" style="height:44px;background:rgba(255,228,160,0.5);border-radius:4px"></div><div class="mbar-day">Пү</div></div>
+        <div class="mbar-wrap"><div class="mbar" style="height:52px;background:rgba(168,230,207,0.5);border-radius:4px"></div><div class="mbar-day">Ба</div></div>
+        <div class="mbar-wrap"><div class="mbar" style="height:44px;background:rgba(184,169,240,0.5);border-radius:4px"></div><div class="mbar-day">Бя</div></div>
+        <div class="mbar-wrap"><div class="mbar" style="height:36px;background:rgba(96,165,250,0.5);border-radius:4px"></div><div class="mbar-day">Ня</div></div>
+      </div>
+    </div>
+    <div class="badges-section">
+      <div class="section-title">Badges</div>
+      <div class="badges-grid">
+        <div class="badge-box"><div class="badge-em">🔥</div><div class="badge-nm">7-day streak</div></div>
+        <div class="badge-box"><div class="badge-em">💧</div><div class="badge-nm">Hydration pro</div></div>
+        <div class="badge-box"><div class="badge-em">📖</div><div class="badge-nm">Word wizard</div></div>
+        <div class="badge-box"><div class="badge-em">🌙</div><div class="badge-nm">Night owl</div></div>
+        <div class="badge-box locked"><div class="badge-em">👑</div><div class="badge-nm">30-day king</div></div>
+        <div class="badge-box locked"><div class="badge-em">🌟</div><div class="badge-nm">Social star</div></div>
+      </div>
+    </div>
+    <div class="daily-missions">
+      <div class="section-title" style="margin-bottom:4px">Өнөөдрийн missions</div>
+      <div class="dm-row" onclick="completeMission(this)">
+        <div class="dm-icon">💧</div>
+        <div class="dm-info"><div class="dm-name">8 аяга ус уух</div><div class="dm-xp">+20 XP</div></div>
+        <div class="dm-check"></div>
+      </div>
+      <div class="dm-row">
+        <div class="dm-icon">📖</div>
+        <div class="dm-info"><div class="dm-name">5 үг сурах</div><div class="dm-xp">+30 XP</div></div>
+        <div class="dm-check done">✓</div>
+      </div>
+      <div class="dm-row" onclick="completeMission(this)">
+        <div class="dm-icon">💬</div>
+        <div class="dm-info"><div class="dm-name">AI-тай ярих</div><div class="dm-xp">+15 XP</div></div>
+        <div class="dm-check"></div>
+      </div>
+      <div class="dm-row">
+        <div class="dm-icon">😊</div>
+        <div class="dm-info"><div class="dm-name">Mood log хийх</div><div class="dm-xp">+10 XP</div></div>
+        <div class="dm-check done">✓</div>
+      </div>
+      <div class="dm-row" onclick="completeMission(this)">
+        <div class="dm-icon">🏃</div>
+        <div class="dm-info"><div class="dm-name">Дасгал хийх</div><div class="dm-xp">+25 XP</div></div>
+        <div class="dm-check"></div>
+      </div>
+    </div>
+    <div style="height:20px"></div>
   </div>
 </div>
 
-<div style="height:20px"></div>
-
-</div>
-
+<!-- BOTTOM NAV -->
 <nav class="bottom-nav">
-  <div class="nav-item active">
+  <div class="nav-item active" id="nav-home" onclick="switchTab('home')">
     <div class="nav-icon">🏠</div>
-    <div class="nav-label" style="color:var(--lavender)">Нүүр</div>
+    <div class="nav-label">Нүүр</div>
   </div>
-  <div class="nav-item">
+  <div class="nav-item" id="nav-social" onclick="switchTab('social')">
     <div class="nav-icon">✨</div>
     <div class="nav-label">Нийгэм</div>
   </div>
-  <div class="nav-item">
+  <div class="nav-item" id="nav-ai" onclick="switchTab('ai')">
     <div class="nav-icon">🤖</div>
     <div class="nav-label">AI</div>
   </div>
-  <div class="nav-item">
+  <div class="nav-item" id="nav-learn" onclick="switchTab('learn')">
     <div class="nav-icon">📖</div>
     <div class="nav-label">Сурах</div>
   </div>
-  <div class="nav-item">
+  <div class="nav-item" id="nav-profile" onclick="switchTab('profile')">
     <div class="nav-icon">👤</div>
     <div class="nav-label">Профайл</div>
   </div>
@@ -478,98 +743,167 @@ body::before {
 <div class="toast" id="toast"></div>
 
 <script>
-// Time greeting
+// ---- GREETING ----
 function updateGreeting() {
   const h = new Date().getHours();
   const el = document.getElementById('timeLabel');
   const sub = document.getElementById('greetSub');
-  if(h < 6) { el.textContent = '🌙 Шөнө'; sub.textContent = 'Унтах цаг болсон байна, амраарай'; }
-  else if(h < 12) { el.textContent = '🌅 Өглөө'; sub.textContent = 'Гайхалтай өдрийн эхлэл!'; }
-  else if(h < 17) { el.textContent = '☀️ Өдөр'; sub.textContent = 'Өнөөдөр продуктив байцгаая!'; }
-  else if(h < 21) { el.textContent = '🌆 Орой'; sub.textContent = 'Өдрийн үр дүнгээ шалгаарай'; }
-  else { el.textContent = '🌙 Шөнө'; sub.textContent = 'Өнөөдрийг сайн өнгөрүүллээ'; }
+  if(h<6){el.textContent='🌙 Шөнө';sub.textContent='Унтах цаг болсон байна, амраарай';}
+  else if(h<12){el.textContent='🌅 Өглөө';sub.textContent='Гайхалтай өдрийн эхлэл!';}
+  else if(h<17){el.textContent='☀️ Өдөр';sub.textContent='Өнөөдөр продуктив байцгаая!';}
+  else if(h<21){el.textContent='🌆 Орой';sub.textContent='Өдрийн үр дүнгээ шалгаарай';}
+  else{el.textContent='🌙 Шөнө';sub.textContent='Өнөөдрийг сайн өнгөрүүллээ';}
 }
 updateGreeting();
 
-// Mood
-const moodMsgs = {
-  '😊': 'Сайхан байна! Энэ энергийг хадгалаарай ✨',
-  '😔': 'Юу болоод байна вэ? Надад хэлж болно 💜',
-  '😤': 'Амьсгалаа гар, бүгд сайхан болно 🍃',
-  '😴': 'Богино унтаж болох уу? 15 минут л хангалттай 💤',
-  '🥰': 'Аа, хайртай байна уу? Гоё байна! 🌸'
-};
-function selectMood(el, emoji) {
-  document.querySelectorAll('.mood-emoji').forEach(e => e.classList.remove('active'));
+// ---- TABS ----
+function switchTab(t) {
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('screen-'+t).classList.add('active');
+  document.getElementById('nav-'+t).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// ---- TOAST ----
+let toastT;
+function showToast(msg) {
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  clearTimeout(toastT);
+  toastT=setTimeout(()=>t.classList.remove('show'),3200);
+}
+
+// ---- MOOD ----
+const moodMsgs={'😊':'Сайхан байна! Энэ энергийг хадгалаарай ✨','😔':'Юу болоод байна вэ? Надад хэлж болно 💜','😤':'Амьсгалаа гар, бүгд сайхан болно 🍃','😴':'Богино унтаж болох уу? 15 минут л хангалттай 💤','🥰':'Аа, хайртай байна уу? Гоё байна! 🌸'};
+function selectMood(el,emoji) {
+  document.querySelectorAll('.mood-emoji').forEach(e=>e.classList.remove('active'));
   el.classList.add('active');
-  document.getElementById('moodMsg').textContent = moodMsgs[emoji];
+  document.getElementById('moodMsg').textContent=moodMsgs[emoji];
   showToast('Mood тэмдэглэгдлээ! +5 XP 🎉');
 }
 
-// Water cups
-let waterFilled = 4;
+// ---- WATER ----
+let waterFilled=4;
 function renderWater() {
-  const c = document.getElementById('waterCups');
-  c.innerHTML = '';
-  for(let i=0;i<8;i++) {
-    const cup = document.createElement('div');
-    cup.className = 'water-cup' + (i < waterFilled ? ' filled' : '');
-    const fill = document.createElement('div');
-    fill.className = 'water-fill';
-    fill.style.height = i < waterFilled ? '100%' : '0%';
+  const c=document.getElementById('waterCups'); c.innerHTML='';
+  for(let i=0;i<8;i++){
+    const cup=document.createElement('div');
+    cup.className='water-cup'+(i<waterFilled?' filled':'');
+    const fill=document.createElement('div');
+    fill.className='water-fill';
+    fill.style.height=i<waterFilled?'100%':'0%';
     cup.appendChild(fill);
-    cup.onclick = () => { waterFilled = i+1; renderWater(); document.getElementById('waterCount').textContent = waterFilled+' / 8 аяга'; if(waterFilled===8) showToast('🎉 Өнөөдрийн ус уух зорилт биелэлээ! +20 XP'); };
+    cup.onclick=()=>{waterFilled=i+1;renderWater();document.getElementById('waterCount').textContent=waterFilled+' / 8 аяга';if(waterFilled===8)showToast('🎉 Өнөөдрийн ус уух зорилт биелэлээ! +20 XP');};
     c.appendChild(cup);
   }
 }
 renderWater();
 
-// Habit toggle
+// ---- HABITS ----
 function toggleHabit(el) {
-  if(el.classList.contains('done')) {
-    el.classList.remove('done');
-    el.textContent = '';
-  } else {
-    el.classList.add('done');
-    el.textContent = '✓';
-    showToast('+10 XP олдлоо! 🎯');
+  if(el.classList.contains('done')){el.classList.remove('done');el.textContent='';}
+  else{el.classList.add('done');el.textContent='✓';showToast('+10 XP олдлоо! 🎯');}
+}
+
+// ---- AI SUGGESTIONS ----
+const aiSugs=['Өнөөдөр 10 минут медитаци хийж үзэх үү? Оюун санааг тайвшруулна 🧘','Найзтайгаа 5 минут ярилцаарай — нийгмийн холбоо сайн байвал aura өсдөг ✨','Гадаа хүйтэн байна — дотооддоо cozy vibe үүсгэж, бүтээлч зүйл хийгээрэй 🕯️','Өнөөдрийн нэг үйлийг мартаж орхиод шинийг эхэл — refresh mode on 🔄','Шинэ дуу сонс, кофе уу, амьдрал гоё байна 🎵☕'];
+let aiIdx=0;
+function getAiSuggestion() {
+  aiIdx=(aiIdx+1)%aiSugs.length;
+  const el=document.getElementById('aiMsg');
+  el.style.opacity=0;
+  setTimeout(()=>{el.textContent=aiSugs[aiIdx];el.style.opacity=1;},300);
+}
+document.getElementById('aiMsg').style.transition='opacity 0.3s';
+
+// ---- VOCAB ----
+const vocab=[
+  {en:'Resilient',mn:'Тэсвэртэй, бат бэх',ex:'"She is incredibly resilient in difficult times."'},
+  {en:'Aesthetic',mn:'Гоо зүйн, үзэмжтэй',ex:'"Her room has such an aesthetic vibe."'},
+  {en:'Serene',mn:'Тайван, амгалан',ex:'"A serene morning makes the whole day better."'},
+  {en:'Flourish',mn:'Цэцэглэх, хөгжих',ex:'"Let your potential flourish every single day."'},
+  {en:'Mindful',mn:'Анхааралтай, ухаантай',ex:'"Being mindful helps reduce stress a lot."'}
+];
+let vIdx=0;
+function updateVocab() {
+  document.getElementById('vocabEn').textContent=vocab[vIdx].en;
+  document.getElementById('vocabMn').textContent=vocab[vIdx].mn;
+  document.getElementById('vocabEx').textContent=vocab[vIdx].ex;
+  document.getElementById('vocabCounter').textContent=(vIdx+1)+' / '+vocab.length;
+  document.querySelectorAll('.vdot').forEach((d,i)=>d.className='vdot'+(i===vIdx?' on':''));
+}
+function nextVocab(){vIdx=(vIdx+1)%vocab.length;updateVocab();}
+function prevVocab(){vIdx=(vIdx-1+vocab.length)%vocab.length;updateVocab();}
+
+// ---- SOCIAL LIKE ----
+function likePost(btn) {
+  btn.classList.toggle('liked');
+  const sp=btn.querySelector('span');
+  const n=parseInt(sp.textContent);
+  sp.textContent=btn.classList.contains('liked')?n+1:n-1;
+}
+
+// ---- MISSIONS ----
+function completeMission(row) {
+  const check=row.querySelector('.dm-check');
+  if(!check.classList.contains('done')){
+    check.classList.add('done');check.textContent='✓';
+    showToast('⭐ Mission дууслаа! XP нэмэгдлээ 🎉');
   }
 }
 
-// AI suggestions
-const aiSuggestions = [
-  'Өнөөдөр 10 минут медитаци хийж үзэх үү? Оюун санааг тайвшруулна 🧘',
-  'Найзтайгаа 5 минут ярилцаарай — нийгмийн холбоо сайн байвал аура өсдөг ✨',
-  'Гадаа хүйтэн байна — дотооддоо cozy vibe үүсгэж, бүтээлч зүйл хийгээрэй 🕯️',
-  'Өнөөдрийн нэг үйлийг мартаж орхиод шинийг эхэл — refresh mode on 🔄',
-  'Шинэ дуу сонс, кофе уу, амьдрал гоё байна 🎵☕'
-];
-let aiIdx = 0;
-function getAiSuggestion() {
-  aiIdx = (aiIdx+1) % aiSuggestions.length;
-  document.getElementById('aiMsg').style.opacity = 0;
-  setTimeout(() => {
-    document.getElementById('aiMsg').textContent = aiSuggestions[aiIdx];
-    document.getElementById('aiMsg').style.opacity = 1;
-  }, 300);
+// ---- AI CHAT ----
+const aiReplies={
+  'өнөөдөр юу хийх вэ':'Өнөөдөр гадаа хүйтэн −8° байгаа болохоор дотооддоо байж болно 🏠\n\n• Lofi дуу тавиад ном унш 📚\n• Халуун кофе хийж, habit-уудаа дуусга ☕\n• Найзтайгаа видео хандалт хий 📱\n\nЧадна шүү!',
+  'outfit':'Улаанбаатар −8° байна тул:\n\n🧥 Дулаан coat эсвэл puffer jacket\n👖 Зузаан жинс эсвэл thermal\n🧣 Scarf + бээлий заавал!\n👟 Дулаан гутал\n\nAesthetic tip: Бежевийн тонд тааруулсан хувцас өвлийн гоё look болдог ✨',
+  'mood':'Мэдэрч байна 💙 Заримдаа ингэж санагддаг нь хүн байгааг харуулдаг.\n\nОдоо хийж болох зүйл:\n• Аяга халуун ус уу 💧\n• 5 минут гадаа гар 🌬️\n• Хүртэй нэг дуу сонс 🎵\n• Ойрын нэгэндээ текст илгээ 💬\n\nЧи ганц биш, би энд байна 🌸',
+  'weekend':'Улаанбаатар weekend plan 🌈\n\n☕ Кофе шоп (Nomadic эсвэл SoundBite)\n🎨 Монгол орчин үеийн урлагийн музей\n📚 Номын дэлгүүр browser хийх\n🎬 Найзтайгаа кино үзэх\n🏠 Home: candle + ном + lofi = perfect Sunday ✨',
+  'motivation':'Ухаан нь булчин шиг — ашиглахаа болих үед суларч, ашиглах үед хүчтэй болдог 🧠\n\nPomodoro technique туршаарай:\n⏱️ 25 мин суралц → 5 мин амар\n✅ 4 удаа хийсний дараа 30 мин амар\n\nЧи чадна! Миний итгэл байна 💪',
+  'уйтгар':'Уйтгар бол мэдрэмж, мэдрэмж бол дамжин өнгөрдөг 🌊\n\nЭдгээрийг туршаарай:\n• Гэрлийг нэмэгдүүл ☀️\n• 5 мин хөдөлгөөн хий 🤸\n• Хүртэй зүйл идэ 🍫\n• Яг одоо нэг жижиг зүйл хий\n\nБи чамтай байна 💜'
+};
+function sendChip(text) {
+  addMsg(text,'user');
+  document.getElementById('quickChips').style.display='none';
+  showTyping();
+  const key=Object.keys(aiReplies).find(k=>text.toLowerCase().includes(k));
+  setTimeout(()=>{removeTyping();addMsg(key?aiReplies[key]:'Сайхан асуулт байна! Дэлгэрэнгүй ярилцъя 💬 Юуг хамгийн ихээр мэдэхийг хүсч байна вэ?','bot');},1800);
 }
-document.getElementById('aiMsg').style.transition = 'opacity 0.3s';
-
-// Toast
-function showToast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 3000);
+function sendMsg() {
+  const inp=document.getElementById('chatInput');
+  const text=inp.value.trim(); if(!text)return;
+  inp.value='';
+  addMsg(text,'user');
+  document.getElementById('quickChips').style.display='none';
+  showTyping();
+  const key=Object.keys(aiReplies).find(k=>text.toLowerCase().includes(k));
+  setTimeout(()=>{removeTyping();addMsg(key?aiReplies[key]:'Чамтай ярилцахдаа баяртай байна 💜 Тэр тухай дэлгэрэнгүй ярья! Ямар тал нь хамгийн их санааг зовоож байна?','bot');},2000);
 }
-
-// PWA Service Worker
-if('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js').catch(()=>{});
+function addMsg(text,role) {
+  const msgs=document.getElementById('chatMsgs');
+  const wrap=document.createElement('div'); wrap.className='msg '+role;
+  if(role==='bot'){const lbl=document.createElement('div');lbl.className='bot-label';lbl.textContent='Mello bestie';wrap.appendChild(lbl);}
+  const bub=document.createElement('div'); bub.className='bubble'; bub.style.whiteSpace='pre-line'; bub.textContent=text;
+  wrap.appendChild(bub); msgs.appendChild(wrap);
+  msgs.scrollTop=msgs.scrollHeight;
 }
+function showTyping() {
+  const msgs=document.getElementById('chatMsgs');
+  const t=document.createElement('div'); t.className='msg bot'; t.id='typingWrap';
+  const lbl=document.createElement('div');lbl.className='bot-label';lbl.textContent='Mello bestie';t.appendChild(lbl);
+  const dots=document.createElement('div'); dots.className='typing';
+  dots.innerHTML='<span></span><span></span><span></span>'; t.appendChild(dots);
+  msgs.appendChild(t); msgs.scrollTop=msgs.scrollHeight;
+}
+function removeTyping(){const t=document.getElementById('typingWrap');if(t)t.remove();}
 
-// Auto notifications simulation
-setTimeout(() => showToast('💧 Усаа уухаа мартаж байна уу?'), 5000);
+// ---- PWA ----
+if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+// ---- AUTO NOTIFICATIONS ----
+setTimeout(()=>showToast('💧 Усаа уухаа мартаж байна уу?'),5000);
+setTimeout(()=>showToast('🌸 Өнөөдөр чи маш сайн байна!'),12000);
+setTimeout(()=>showToast('📖 Өнөөдрийн 5 үг бэлэн боллоо!'),20000);
 </script>
 </body>
 </html>
